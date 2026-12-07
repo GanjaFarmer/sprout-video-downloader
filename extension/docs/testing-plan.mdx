@@ -1,0 +1,97 @@
+# SproutVideo Downloader Testing Plan
+
+## Test Categories
+
+### 1. Direct Video Downloads (HTTP/MP4)
+
+These videos have direct download links available in multiple qualities (sd, hd, uhd, source).
+
+#### Test Case 1.1: HD Quality Direct Download (works)
+
+- **URL**: `https://videos.sproutvideo.com/embed/119cd6bc1a18e6cd98/30751a1761ae5b90`
+- **Expected**: Direct MP4 download available in SD and HD formats
+- **Title**: "3. Updating your Partner details"
+- **Duration**: 60 seconds
+- **Notes**: This video specifically has both 'sd' and 'hd' HTTP formats available
+
+#### Test Case 1.2: Direct Download with Subtitles (works)
+
+- **URL**: `https://videos.sproutvideo.com/embed/119dd8ba121ee0cc98/4ee50c88a343215d?type=hd`
+- **Expected**: Direct MP4 download with embedded subtitles
+- **Title**: "Recipients Setup - Domestic Wire Only"
+- **Duration**: 77 seconds
+- **Features**: English subtitles available
+
+### 2. HLS Encrypted Streams
+
+These videos only provide HLS streams with AES-128 encryption and require FastStream offscreen processing.
+
+#### Test Case 2.1: Standard HLS Encrypted Stream (works)
+
+- **URL**: `https://videos.sproutvideo.com/embed/4c9dddb01910e3c9c4/0fc24387c4f24ee3`
+- **Expected**: HLS stream processing with encryption key handling
+- **Title**: "Adrien Labaeye : Berlin, des communautés aux communs"
+- **Duration**: 576 seconds (9:36)
+- **Notes**: This is a primary test case from yt-dlp extractor examples
+
+#### Test Case 2.2: HLS Stream (Account Status Unknown) (dead link)
+
+- **URL**: `https://videos.sproutvideo.com/embed/a79fdcb21f1be2c62e/93bf31e41e39ca27`
+- **Expected**: May be disabled - test error handling
+- **Title**: "HS_01_Live Stream 2023-01-14 10:00"
+- **Duration**: 703 seconds (11:43)
+- **Notes**: Marked as "Account Disabled" in extractor examples
+
+### 3. JavaScript Player API Examples
+
+These test the integration with SproutVideo's JavaScript player API.
+
+#### Test Case 3.1: Player API Example (works)
+
+- **URL**: `https://sproutvideo.github.io/sproutvideo-player-api/example.html`
+- **Expected**: Video embedded with JavaScript controls
+- **Type**: Player API demonstration
+- **Features**: Player controls, events, and API integration
+- **Notes**: Official SproutVideo JavaScript Player API example
+
+### 4. Website-Embedded Videos
+
+These test extraction from external websites that embed SproutVideo players.
+
+#### Test Case 4.1: External Website Embed (works)
+
+- **URL**: `https://www.solidarum.org/vivre-ensemble/adrien-labaeye-berlin-des-communautes-aux-communs`
+- **Expected**: Auto-detection and extraction from embedded player
+- **Embedded Video**: Same as Test Case 2.1
+- **Notes**: Tests iframe extraction from third-party websites
+
+#### Test Case 4.2: Blog Embedded Video (works)
+
+- **URL**: `https://sproutvideo.com/blog/how-to-embed-videos-on-your-website.html#close`
+- **Expected**: Website upload without video host customizations
+- **Type**: Direct website upload
+- **Features**: Basic player, downloadable content
+- **Notes**: Example of video uploaded directly to website without hosting service
+
+### 5. Vids.io Integration (SproutVideo Backend)
+
+Tests the vids.io service which uses SproutVideo as backend.
+
+#### Test Case 5.1: Vids.io Hosted Video (works)
+
+- **URL**: `https://how-to-video.vids.io/videos/799cd8b11c10efc1f0/how-to-video-live-streaming`
+- **Expected**: Extraction via SproutVideo backend
+- **Title**: "How to Video: Live Streaming"
+- **Duration**: 2787 seconds (46:27)
+- **Notes**: May require password authentication
+
+## Link Health Check (February 26, 2026)
+
+- Test Case 1.1: HTTP 200
+- Test Case 1.2: HTTP 200
+- Test Case 2.1: HTTP 200
+- Test Case 2.2: HTTP 404
+- Test Case 3.1: HTTP 200
+- Test Case 4.1: HTTP 200
+- Test Case 4.2: HTTP 200
+- Test Case 5.1: HTTP 403 (private video gate)

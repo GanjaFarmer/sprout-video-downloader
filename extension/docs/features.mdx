@@ -1,0 +1,160 @@
+# SproutVideo Downloader Features
+
+A Chrome extension for downloading individual videos from SproutVideo platforms. Version 1.0.0 designed specifically for SproutVideo content with advanced HLS stream processing.
+
+## 🎯 Core Features
+
+### Single Video Downloads
+- **SproutVideo Platform**: Download videos from SproutVideo.com and embedded players
+- **Vids.io Support**: Support for custom domain videos using SproutVideo backend
+- **Third-party Embeds**: Extract videos from any website with SproutVideo iframes
+- **Individual Processing**: One video download at a time with full processing support
+
+### 🌐 Platform Support
+
+#### Supported Domains
+- **SproutVideo.com**: Native platform support (`*.sproutvideo.com`)
+- **Videos.SproutVideo.com**: Direct video embedding domain
+- **Vids.io**: Custom domain service (`*.vids.io`)
+- **CloudFront CDN**: Direct video URLs from `*.cloudfront.net`
+- **Third-party Websites**: Any site with SproutVideo embeds
+
+#### Video ID Recognition
+- **18-Character Hex IDs**: Recognizes SproutVideo's specific ID format
+- **URL Pattern Detection**: Extracts IDs from various URL structures
+- **Embed Code Parsing**: Finds video IDs in iframe embed codes
+
+### 🎥 Video Processing
+
+#### Detection Methods
+- **Direct Video Elements**: Finds `<video>` elements with SproutVideo sources
+- **Iframe Scanning**: Searches for SproutVideo iframes on pages
+- **JavaScript Parsing**: Extracts embed URLs and player data from scripts
+- **Base64 Configuration**: Decodes SproutVideo's embedded player configurations
+- **URL Parameter Extraction**: Parses video IDs from URL parameters
+
+#### Download Formats
+- **Direct MP4**: Standard MP4 files using Chrome's download API
+- **HLS Stream Processing**: Advanced processing for m3u8 playlists
+- **Encrypted HLS**: Handles AES-128 encrypted streams with key decryption
+- **Quality Selection**: Choose from available video qualities when multiple exist
+- **Authentication Support**: Handles private videos with signature authentication
+
+### 🔧 Technical Implementation
+
+#### Stream Processing
+- **FastStream/Mediabunny**: Browser-native video processing pipeline
+- **Offscreen Processing**: Dedicated processing context for heavy operations
+- **Memory Management**: Tracks and optimizes memory usage during processing
+- **Segment Concatenation**: Combines HLS segments into single MP4 files
+- **IndexedDB Storage**: Temporary storage for video segments during processing
+
+#### Authentication System
+- **License Key Validation**: Remote validation via Cloudflare Workers
+- **Email + License Authentication**: Dual authentication requirement
+- **Gumroad Integration**: Validates against specific product purchases
+- **Persistent Storage**: Maintains activation status in Chrome storage
+
+### 🖥️ User Interface
+
+#### Extension Popup
+- **Automatic Detection**: Scans current tab for SproutVideo content automatically
+- **Video Information**: Displays thumbnail, title, duration, and metadata
+- **Quality Dropdown**: Lists available formats with file sizes (when applicable)
+- **Download Progress**: Real-time progress bar with percentage and speed
+- **Cancel Functionality**: Stop downloads in progress
+- **Refresh Button**: Manual re-detection trigger
+- **Error Messages**: Clear feedback for various failure scenarios
+
+#### Activation Interface
+- **License Entry**: Email and license key input fields
+- **Validation Feedback**: Real-time validation status
+- **Purchase Link**: Direct link to obtain license key
+- **Persistent Login**: Maintains activation across browser sessions
+
+### 🔒 Security & Privacy
+
+#### License Management
+- **Remote Validation**: Secure license checking via worker API
+- **Product-Specific**: Validates against specific Gumroad product ID
+- **Session Management**: Maintains authentication state securely
+- **Chrome Storage**: Uses browser's secure storage for activation data
+
+#### Content Processing
+- **Local Processing**: All video processing happens in browser
+- **No External Servers**: Direct communication with SproutVideo only
+- **Memory Security**: Proper cleanup of temporary data
+- **Authenticated Requests**: Handles SproutVideo's signature-based security
+
+### 📁 Download Management
+
+#### File Handling
+- **Smart Naming**: Generates descriptive filenames with video metadata
+- **Chrome Downloads**: Native browser download integration
+- **Progress Tracking**: Real-time status with speed monitoring
+- **Cancellation Support**: Ability to stop active downloads
+- **Quality Indicators**: Shows selected quality in download progress
+
+#### Processing Options
+- **Format Selection**: Choose from available video formats
+- **Direct Download**: Immediate download for compatible formats
+- **HLS Processing**: Automatic processing for streaming formats
+- **Error Recovery**: Retry mechanisms for failed downloads
+
+## ⚠️ Current Limitations
+
+### What's NOT Supported
+- **Batch Downloads**: Cannot download multiple videos simultaneously
+- **Playlist Downloads**: No bulk download of video collections
+- **Format Conversion**: Limited to native SproutVideo formats
+- **Download History**: No persistent record of past downloads
+- **Custom Download Location**: Uses browser's default download folder
+- **Concurrent Downloads**: Only one download at a time
+
+### Technical Constraints
+- **Memory Limits**: Very large videos may fail due to browser memory constraints
+- **Chrome Only**: Requires Chrome/Chromium browser (Manifest V3)
+- **HLS Complexity**: Some complex HLS streams may not process correctly
+- **Blob URL Limitation**: Cannot download temporary blob URLs (correctly rejected)
+
+### Platform Limitations
+- **SproutVideo Only**: Does not work with other video platforms
+- **Embed Dependency**: Requires properly embedded SproutVideo players
+- **Authentication Dependency**: Requires paid license for operation
+
+### Password-Protected Videos
+- Supported for vids.io-hosted pages. Enter the password in the popup (Unlock) to authorize, then the extension extracts video info using the unlocked session.
+
+## 🎯 Use Cases
+
+### Individual Video Archival
+- **Business Training**: Download corporate training videos from SproutVideo
+- **Educational Content**: Save instructional videos hosted on SproutVideo
+- **Marketing Materials**: Archive promotional videos and product demos
+- **Documentation**: Download support and tutorial videos
+
+### Content Management
+- **Offline Access**: Create local copies of important videos
+- **Quality Control**: Select appropriate quality for specific uses
+- **Backup Creation**: Generate local backups of critical video content
+
+## 🚀 Technical Requirements
+
+### Browser Support
+- **Chrome/Chromium**: Primary and only supported platform
+- **Manifest V3**: Modern extension architecture
+- **Service Worker**: Background processing capabilities
+- **FastStream**: Offscreen media processing support
+
+### System Requirements
+- **Memory**: Sufficient RAM for video processing (varies by video size)
+- **Storage**: Temporary space for processing segments
+- **Network**: Stable connection for HLS segment downloading
+
+## 🧩 Extractor Example
+
+- Reference Python extractor: `_extractor-examples/sproutvideo.py`
+  - Supports direct MP4 and HLS (with signatures).
+  - Vids.io password-protected pages supported via the `--video-password` option (see `VidsIoIE`).
+
+This extension provides specialized SproutVideo downloading with advanced stream processing capabilities, but is limited to single-video downloads and requires a valid license for operation.

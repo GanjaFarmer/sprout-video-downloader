@@ -1,0 +1,46 @@
+# SproutVideo Downloader - Supported Video Types
+
+| Video Type               | Platform                    | Download Method                        | Status         | Notes                                                                 |
+| ------------------------ | --------------------------- | -------------------------------------- | -------------- | --------------------------------------------------------------------- |
+| Standard Videos          | SproutVideo embed pages     | Player data extraction (direct MP4s)   | ✅ Works       | Uses embed page player data to get direct MP4 download URLs           |
+| Embedded Videos          | Third-party sites           | Iframe detection (sproutvideo/vids.io) | ✅ Works       | Detects embeds on external websites                                   |
+| Vids.io Videos           | Custom domains (vids.io)    | Embed/player data extraction           | ✅ Works       | Works on vids.io-hosted SproutVideo content                            |
+| Password Videos          | Password-protected content  | Password prompt                         | ✅ Works       | Enter password in popup on vids.io pages to unlock access            |
+| Private/Logged-in        | Gated SproutVideo content   | Signed URL/cookie authentication       | ✅ Works       | Uses embed signatures and session to access HLS/direct assets         |
+| Multiple Qualities       | Direct downloads (MP4)      | Manual selection in popup              | ✅ Works       | Shows available direct formats; HLS variant is auto-selected          |
+| HLS Streams              | SproutVideo adaptive HLS    | Offscreen FastStream → MP4             | ✅ Works       | Supports AES-128 (EXT-X-KEY) decryption and segment merging           |
+| Progress Tracking        | All downloads               | Download Manager + real-time updates   | ✅ Works       | Progress, speed, cancellation; queue with up to 3 concurrent jobs     |
+
+## Supported Formats
+
+- Progressive MP4 (direct download via player data or <video>/<source>)
+- HLS/M3U8 (converted to MP4 via offscreen FastStream)
+- AES-128 encrypted HLS (EXT-X-KEY) supported when keys are accessible
+- Manual quality selection for direct formats; best HLS variant auto-selected
+
+## Requirements
+
+- Chrome/Chromium browser (Manifest V3)
+- Valid license key required
+- Offscreen document support for FastStream processing
+- Sufficient memory for HLS processing (segment merging/conversion)
+
+## Supported URLs
+
+- SproutVideo embeds: `https://videos.sproutvideo.com/embed/*`
+- SproutVideo pages: `https://*.sproutvideo.com/*`
+- Vids.io custom domains: `https://*.vids.io/*`
+- CDN assets (when referenced): `https://*.cloudfront.net/*`
+- Third-party pages with SproutVideo iframes
+
+## User Interface
+
+- License activation — Email + license key validation
+- Embed detection — Automatically detects SproutVideo/vids.io embeds
+- Video details — Title, duration, and thumbnail when available
+- Quality selection — Dropdown for direct MP4 formats (when multiple exist)
+- Download progress — Real-time bar with speed and cancellation
+- Overlay download buttons — Injected on players with activation
+- Download manager — Queue and up to 3 concurrent downloads
+
+Password support: On vids.io pages requiring a password, use the popup’s Unlock button to authorize the session, then extract/download as usual.

@@ -1,0 +1,22 @@
+**CSP & Permissions Audit**
+
+- App: `sprout-downloader`
+- Manifest: MV3
+
+**Current Permissions**
+- `downloads`, `activeTab`, `storage`, `tabs`, `scripting`, `offscreen`
+- Host permissions: SproutVideo domains, vids.io, CloudFront
+- CSP: extension pages `script-src 'self'`; sandbox includes `'unsafe-inline' 'unsafe-eval'`
+
+**Observed Usage (evidence)**
+- Offscreen processing: `background-enhanced.js` creates `offscreen-faststream.html` for FastStream processing (required).
+- Segment conversion: `offscreen-faststream-legacy.js` converts HLS segments to MP4 (required).
+- `scripting`, `tabs`, `storage`, `downloads`: used.
+- Network: `fetch()` on HLS manifests and segments.
+
+**Recommendations**
+- Keep: `offscreen`, `tabs`, `scripting`, `downloads`, `storage`.
+- Remove: `activeTab` — redundant.
+- CSP: remove `sandbox` CSP entry (no sandboxed pages). If kept, drop `'unsafe-inline' 'unsafe-eval'`.
+- Host permissions: already scoped to Sprout/CDNs; OK. Remove any unused if confirmed.
+

@@ -1,0 +1,12 @@
+{
+  "name": "wistia-downloader",
+  "version": "2.1.0",
+  "description": "Chrome extension for downloading Wistia videos",
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "javascript-obfuscator": "^4.1.1",
+    "sharp": "^0.34.3"
+  }
+}
+
+
